@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishna's 17th Birthday</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+.screen { display: none; min-height: 100vh; padding: 20px; position: relative; overflow: hidden; }
+.screen.active { display: flex; align-items: center; justify-content: center; }
+
+#intro { background: #000; color: white; }
+.intro-content { text-align: center; z-index: 10; }
+.big-star { font-size: 120px; animation: spin 3s linear infinite; display: inline-block; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.intro-title {
+  font-size: 60px; font-weight: bold;
+  background: linear-gradient(to right, #ff69b4, #9b59b6, #ff69b4);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulse 2s infinite; margin: 20px 0;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+
+.intro-subtitle { font-size: 32px; margin: 20px 0; font-family: 'Playfair Display', serif; animation: bounce 1s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+.btn {
+  padding: 20px 50px; font-size: 24px; border: none; border-radius: 50px;
+  background: linear-gradient(to right, #ff1493, #9b59b6, #ff1493);
+  color: white; cursor: pointer; font-weight: bold; margin-top: 40px;
+  box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+  transition: all 0.3s; animation: pulse 2s infinite;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+.btn:hover, .btn:active { transform: scale(1.1); box-shadow: 0 15px 40px rgba(255, 20, 147, 0.7); }
+
+#countdown { background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #ffc0cb); }
+.countdown-content { text-align: center; max-width: 800px; }
+.countdown-title { font-size: 40px; font-family: 'Playfair Display', serif; color: #333; margin-bottom: 20px; }
+.countdown-subtitle { font-size: 20px; color: #666; font-style: italic; margin-bottom: 40px; }
+
+.timer-box { background: rgba(255,255,255,0.4); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); margin: 40px 0; }
+.timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.timer-unit { background: linear-gradient(135deg, #ffb6c1, #ff69b4); padding: 25px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.timer-number { font-size: 42px; font-weight: bold; color: white; }
+.timer-label { font-size: 12px; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-top: 10px; }
+.preview-btn { background: #999; padding: 10px 30px; font-size: 14px; margin-top: 30px; animation: none; }
+
+#midnight { background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #ffb6c1); }
+.midnight-content { text-align: center; z-index: 10; }
+.gift-icon { font-size: 100px; animation: bounce 1s infinite; }
+.midnight-title { font-size: 48px; font-weight: bold; color: #333; margin: 20px 0; }
+.birthday-title { font-size: 64px; font-family: 'Playfair Display', serif; color: #e91e63; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); margin: 20px 0; }
+
+#question { background: linear-gradient(135deg, #ffb6c1, #ffe4e1, #dda0dd); }
+.question-box { background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); padding: 60px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center; }
+.heart-icon { font-size: 80px; animation: pulse 1s infinite; }
+.question-title { font-size: 42px; font-family: 'Playfair Display', serif; color: #333; margin: 30px 0; }
+.btn-group { display: flex; gap: 20px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+
+#special { background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #ffb6c1); }
+.special-content { text-align: center; max-width: 800px; }
+.spin-icon { font-size: 80px; animation: spin 2s linear infinite; }
+.special-title { font-size: 48px; font-family: 'Playfair Display', serif; color: #333; margin: 30px 0; }
+
+#decorate { transition: background 1s; }
+.decorate.lights-off { background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #ffb6c1); }
+.decorate.lights-on { background: #1a237e; }
+.light { position: absolute; width: 12px; height: 12px; border-radius: 50%; animation: pulse 1s infinite; }
+.decorate-content { text-align: center; z-index: 10; }
+.cake-icon { font-size: 120px; animation: bounce 1s infinite; }
+.birthday-text { font-size: 56px; font-weight: bold; color: #ffb6c1; animation: pulse 1s infinite; margin: 20px 0; }
+
+#slideshow { background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #ffb6c1); }
+.slideshow-content { text-align: center; max-width: 1000px; z-index: 10; }
+.slideshow-box { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin: 30px 0; }
+.slide-container { position: relative; width: 100%; height: 400px; border-radius: 20px; overflow: hidden; }
+.slide { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; }
+.slide.active { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+.slide-caption { font-size: 28px; font-family: 'Playfair Display', serif; color: #333; margin-top: 20px; }
+.slide-indicators { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+.indicator { width: 12px; height: 12px; border-radius: 50%; background: #ffb6c1; transition: all 0.3s; }
+.indicator.active { width: 32px; border-radius: 6px; background: #ff1493; }
+
+#curtain-intro { background: linear-gradient(135deg, #dda0dd, #ffb6c1, #ffe4e1); }
+.curtain { position: absolute; top: 0; width: 50%; height: 100%; background: linear-gradient(to right, #8b0000, #b22222, #8b0000); box-shadow: inset 0 0 50px rgba(0,0,0,0.5); transition: transform 2s ease-in-out; z-index: 20; }
+.curtain-left { left: 0; background: linear-gradient(to right, #8b0000, #b22222); }
+.curtain-left.open { transform: translateX(-100%); }
+.curtain-right { right: 0; background: linear-gradient(to left, #8b0000, #b22222); }
+.curtain-right.open { transform: translateX(100%); }
+.curtain-rod { position: absolute; top: 0; left: 0; right: 0; height: 30px; background: linear-gradient(to bottom, #d4af37, #c9a000); box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 30; }
+.curtain-content { text-align: center; z-index: 50; position: relative; }
+.curtain-message { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding: 30px 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 32px; font-family: 'Playfair Display', serif; color: #333; margin-bottom: 40px; }
+
+#message1, #message2 { background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #dda0dd); }
+.message-box { max-width: 900px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); padding: 50px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+.music-indicator { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px; }
+.music-icon { font-size: 40px; animation: pulse 1s infinite; }
+.message-title { font-size: 32px; font-weight: bold; text-align: center; color: #333; margin-bottom: 30px; }
+.message-text { font-size: 18px; line-height: 1.8; color: #555; }
+.message-text p { margin-bottom: 20px; }
+.final-message { font-size: 28px; font-weight: bold; color: #e91e63; text-align: center; margin-top: 40px; }
+.heart-final { font-size: 80px; text-align: center; margin-top: 30px; animation: pulse 1s infinite; }
+
+@media (max-width: 768px) {
+  .intro-title { font-size: 40px; }
+  .countdown-title { font-size: 28px; }
+  .timer { grid-template-columns: repeat(2, 1fr); }
+  .birthday-title { font-size: 40px; }
+  .message-box { padding: 30px 20px; }
+  .btn { padding: 15px 30px; font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop><source src="https://www.orangefreesounds.com/wp-content/uploads/2016/08/Happy-birthday-instrumental.mp3" type="audio/mpeg"></audio>
+
+<div id="intro" class="screen active">
+  <div class="intro-content">
+    <div class="big-star">⭐</div>
+    <h1 class="intro-title">✨ Something Magical ✨</h1>
+    <p class="intro-subtitle">is about to happen...</p>
+    <button class="btn" id="startBtn">Click to Begin 🎁</button>
+  </div>
+</div>
+
+<div id="countdown" class="screen">
+  <div class="countdown-content">
+    <div style="font-size: 60px; margin-bottom: 20px;">✨</div>
+    <h1 class="countdown-title">Counting down for Kajukatli's special day</h1>
+    <p class="countdown-subtitle">You mean more to me than words can ever explain</p>
+    <div class="timer-box">
+      <div class="timer">
+        <div class="timer-unit"><div class="timer-number" id="days">0</div><div class="timer-label">days</div></div>
+        <div class="timer-unit"><div class="timer-number" id="hours">0</div><div class="timer-label">hours</div></div>
+        <div class="timer-unit"><div class="timer-number" id="minutes">0</div><div class="timer-label">minutes</div></div>
+        <div class="timer-unit"><div class="timer-number" id="seconds">0</div><div class="timer-label">seconds</div></div>
+      </div>
+    </div>
+    <p style="font-size: 18px; color: #666; margin: 20px 0;">A special celebration awaits you at midnight...</p>
+    <p style="font-size: 22px; color: #e91e63; font-weight: 600;">Something magical is about to unfold 🥹🥹🥹</p>
+    <p style="font-size: 26px; font-family: 'Playfair Display', serif; color: #333; margin-top: 30px;">Then let's celebrate it</p>
+    <button class="btn preview-btn" id="skipBtn">Preview Mode (Skip Countdown)</button>
+  </div>
+</div>
+
+<div id="midnight" class="screen">
+  <div class="midnight-content">
+    <div class="gift-icon">🎁</div>
+    <h1 class="midnight-title">It's 00:00, 10th of January</h1>
+    <h2 class="birthday-title">MY CUTIE'S BIRTHDAY</h2>
+    <p style="font-size: 32px; color: #555; margin: 20px 0;">So just let's celebrate</p>
+    <p style="font-size: 26px; color: #9b59b6; font-weight: bold;">READY FOR YOUR SURPRISE?</p>
+    <button class="btn" id="celebrateBtn">Let's Celebrate 🎉</button>
+  </div>
+</div>
+
+<div id="question" class="screen">
+  <div class="question-box">
+    <div class="heart-icon">💖</div>
+    <h2 class="question-title">Do you wanna see what it is?</h2>
+    <div class="btn-group">
+      <button class="btn" id="yesBtn1">Yes</button>
+      <button class="btn" id="yesBtn2">Obv Yes</button>
+    </div>
+  </div>
+</div>
+
+<div id="special" class="screen">
+  <div class="special-content">
+    <div class="spin-icon">✨</div>
+    <h1 class="special-title">It's your special day, my cup cake...... Yeyyyyeeyyy 🎉</h1>
+    <p style="font-size: 26px; color: #e91e63; margin: 40px 0;">Now have a look of this surprise, sweetie...</p>
+    <button class="btn" id="decorateBtn">Let's Decorate ✨</button>
+  </div>
+</div>
+
+<div id="decorate" class="screen decorate lights-off">
+  <div class="decorate-content">
+    <div id="decorateStage1">
+      <h2 style="font-size: 42px; font-family: 'Playfair Display', serif; color: #333; margin-bottom: 30px;">Let's Decorate</h2>
+      <p style="font-size: 22px; color: #666; margin-bottom: 40px;">Click the button to decorate</p>
+      <button class="btn" id="lightsBtn">💡 Turn on the Lights</button>
+    </div>
+    <div id="decorateStage2" style="display: none;">
+      <h2 style="font-size: 42px; color: #ffb6c1; margin-bottom: 30px;">Beautiful! ✨</h2>
+      <button class="btn" id="musicBtn">🎵 Play the Music</button>
+    </div>
+    <div id="decorateStage3" style="display: none;">
+      <div class="cake-icon">🎂</div>
+      <h1 class="birthday-text">HAPPY 17TH BIRTHDAY</h1>
+      <h2 style="font-size: 42px; font-family: 'Playfair Display', serif; color: white;">Krishna 💖</h2>
+      <div style="font-size: 60px; margin: 20px 0;">🎉 🎊 🎈 ✨</div>
+      <button class="btn" id="slideshowBtn">See Beautiful Memories 📸</button>
+    </div>
+  </div>
+</div>
+
+<div id="slideshow" class="screen">
+  <div class="slideshow-content">
+    <h1 style="font-size: 52px; font-weight: bold; color: #e91e63; margin-bottom: 40px;">Happy Birthday Krishna 🎂💖</h1>
+    <div class="slideshow-box">
+      <div class="slide-container">
+        <div class="slide active"><img src="photo1.jpg" alt="Photo 1"></div>
+        <div class="slide"><img src="photo2.jpg" alt="Photo 2"></div>
+        <div class="slide"><img src="photo3.jpg" alt="Photo 3"></div>
+        <div class="slide"><img src="photo4.jpg" alt="Photo 4"></div>
+        <div class="slide"><img src="photo5.jpg" alt="Photo 5"></div>
+      </div>
+      <div class="slide-caption" id="slideCaption">Beautiful Krishna 💖</div>
+      <div class="slide-indicators">
+        <div class="indicator active"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+      </div>
+    </div>
+    <h3 style="font-size: 32px; font-family: 'Playfair Display', serif; color: #e91e63; margin: 30px 0;">You are precious 💕</h3>
+    <button class="btn" id="curtainBtn">Continue to Messages 💌</button>
+  </div>
+</div>
+
+<div id="curtain-intro" class="screen">
+  <div class="curtain curtain-left"></div>
+  <div class="curtain curtain-right"></div>
+  <div class="curtain-rod"></div>
+  <div class="curtain-content">
+    <div class="curtain-message">A msg from my heart to the one who lives in it 💕</div>
+    <div id="curtainButton"><button class="btn" id="openCurtainBtn">Open the Curtains 🎭</button></div>
+    <div id="messageButton" style="display: none;"><button class="btn" id="readMsgBtn" style="animation: bounce 1s infinite;">Read the Message 💌</button></div>
+  </div>
+</div>
+
+<div id="message1" class="screen">
+  <div class="message-box">
+    <div class="music-indicator">
+      <div class="music-icon">🎵</div>
+      <p style="font-size: 16px; color: #666; font-style: italic;">♪ Birthday Song Playing ♪</p>
+    </div>
+    <h2 class="message-title">Well, it's ChatGPT... Heheheeee 😄</h2>
+    <div class="message-text">
+      <p>Happiest birthday ever, my sweet little munchkin and forever baby doll! 🥰🥳 You're the cutest bubba in the whole wide world, my snuggle bug who lights up my heart every single day. How did I get so lucky to have the most precious honey bunny as my sis?</p>
+      <p>Wishing you a day stuffed with all your fave treats, endless giggles, big squishy hugs, and zero worries—just pure magic and joy, my darling cupcake! May this year bring you tons of adventures, sparkly surprises, and all the love you deserve, you absolute sweetheart.</p>
+      <p>You're my sunshine, my giggle monster, and my everything. Love you to the moon, the stars, and back again a zillion times, cutie pie!</p>
+    </div>
+    <button class="btn" style="width: 100%; margin-top: 30px;" id="nextMsgBtn">Next 💕</button>
+  </div>
+</div>
+
+<div id="message2" class="screen">
+  <div class="message-box">
+    <div class="music-indicator">
+      <div class="music-icon">🎵</div>
+      <p style="font-size: 16px; color: #666; font-style: italic;">♪ Birthday Song Playing ♪</p>
+    </div>
+    <h2 class="message-title">But it's me.... AND SHOULD BE ENOUGH FOR U... UNDERSTOOD 😠😊</h2>
+    <div class="message-text">
+      <p>Vese tu layak ni h is sb ke but koi na bana deti hu, firstly, many many returns of the day to u, I will definitely pray for u to god to make all your wishes true, wese not taking the 100% guarantee as bagwan ne aaj tk meri ni suni hehehe....</p>
+      <p>Chal koi na wese tere kaam toh aese h ki maan karta h gala daba du pr bhen bhi meri h isliye kaha rhi hu sudar jaa.. in btw stay happy tu khus rhegi toh hi toh me rahungi naa bewkuf.....</p>
+      <p>Once again happy birthday darling..... U deserve everything and u will definitely gonna achieve them now you just smile and enjoy your day babygurl..</p>
+      <p>Chal bata ab kesa laga ye gift tujhe? Well I know, it's awesome (mene banaya h na, huhhhhh...,) chalo ab puchhiiiii do bahut sariii after all this I deserve na...... meri taraf se bhi le lo, lo ummmmmmmmmmh ummh...</p>
+      <p class="final-message">Bye, always stay happy, my munchkin.... 💕✨</p>
+    </div>
+    <div class="heart-final">💖</div>
+  </div>
+</div>
+
+<script>
+const birthdayDate = new Date('2026-01-10T00:00:00');
+let currentSlide = 0;
+const captions = ['Beautiful Krishna 💖', 'My Cutie 🥰', 'Precious Moments ✨', 'Sisters Forever 👯', 'My Everything 💕'];
+
+function goTo(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  if (screenId === 'slideshow') startSlideshow();
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = birthdayDate - now;
+  if (diff <= 0) { goTo('midnight'); return; }
+  document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+  document.getElementById('hours').textContent = Math.floor((diff / (1000*60*60)) % 24);
+  document.getElementById('minutes').textContent = Math.floor((diff / 1000 / 60) % 60);
+  document.getElementById('seconds').textContent = Math.floor((diff / 1000) % 60);
+}
+
+function turnOnLights() {
+  const decorate = document.getElementById('decorate');
+  decorate.classList.remove('lights-off');
+  decorate.classList.add('lights-on');
+  for (let i = 0; i < 45; i++) {
+    const light = document.createElement('div');
+    light.className = 'light';
+    const colors = ['#ff6b9d', '#c44569', '#ffa502', '#ff6348', '#5f27cd'];
+    light.style.background = colors[i % 5];
+    if (i < 15) { light.style.left = '2%'; light.style.top = ((i%15)*6+5)+'%'; }
+    else if (i < 30) { light.style.right = '2%'; light.style.top = ((i%15)*6+5)+'%'; }
+    else { light.style.top = '2%'; light.style.left = ((i-30)*6+5)+'%'; }
+    light.style.animationDelay = (i*0.1)+'s';
+    decorate.appendChild(light);
+  }
+  document.getElementById('decorateStage1').style.display = 'none';
+  document.getElementById('decorateStage2').style.display = 'block';
+}
+
+function startSlideshow() {
+  currentSlide = 0;
+  setInterval(() => {
+    document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+    document.querySelectorAll('.indicator')[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % 5;
+    document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+    document.querySelectorAll('.indicator')[currentSlide].classList.add('active');
+    document.getElementById('slideCaption').textContent = captions[currentSlide];
+  }, 3000);
+}
+
+document.getElementById('startBtn').addEventListener('click', function(e) {
+  e.preventDefault();
+  const music = document.getElementById('bgMusic');
+  music.play().catch(err => console.log('Music:', err));
+  setTimeout(function() { 
+    goTo('countdown'); 
+    updateCountdown(); 
+    setInterval(updateCountdown, 1000); 
+  }, 2000);
+});
+
+// Add touch event as backup
+document.getElementById('startBtn').addEventListener('touchstart', function(e) {
+  e.preventDefault();
+  const music = document.getElementById('bgMusic');
+  music.play().catch(err => console.log('Music:', err));
+  setTimeout(function() { 
+    goTo('countdown'); 
+    updateCountdown(); 
+    setInterval(updateCountdown, 1000); 
+  }, 2000);
+});
+
+document.getElementById('skipBtn').addEventListener('click', () => goTo('midnight'));
+document.getElementById('celebrateBtn').addEventListener('click', () => goTo('question'));
+document.getElementById('yesBtn1').addEventListener('click', () => goTo('special'));
+document.getElementById('yesBtn2').addEventListener('click', () => goTo('special'));
+document.getElementById('decorateBtn').addEventListener('click', () => goTo('decorate'));
+document.getElementById('lightsBtn').addEventListener('click', () => turnOnLights());
+document.getElementById('musicBtn').addEventListener('click', () => {
+  document.getElementById('decorateStage2').style.display = 'none';
+  document.getElementById('decorateStage3').style.display = 'block';
+});
+document.getElementById('slideshowBtn').addEventListener('click', () => goTo('slideshow'));
+document.getElementById('curtainBtn').addEventListener('click', () => goTo('curtain-intro'));
+document.getElementById('openCurtainBtn').addEventListener('click', () => {
+  document.querySelector('.curtain-left').classList.add('open');
+  document.querySelector('.curtain-right').classList.add('open');
+  setTimeout(() => {
+    document.getElementById('curtainButton').style.display = 'none';
+    document.getElementById('messageButton').style.display = 'block';
+  }, 2000);
+});
+document.getElementById('readMsgBtn').addEventListener('click', () => goTo('message1'));
+document.getElementById('nextMsgBtn').addEventListener('click', () => goTo('message2'));
+</script>
+
+</body>
+</html>
